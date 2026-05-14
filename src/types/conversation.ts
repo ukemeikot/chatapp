@@ -5,4 +5,6 @@ export interface Conversation {
   participants: string[];
   lastMessage?: string;
   lastMessageAt?: Timestamp;
+  lastSenderId?: string;
+  reads?: Record<string, Timestamp>;
 }

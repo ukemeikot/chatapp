@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "react-native-chat-starter",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -20,7 +20,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.acuop.reactnativechatstarter"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -28,7 +29,18 @@
     },
     "plugins": [
       "expo-router",
-      "expo-splash-screen"
+      "expo-splash-screen",
+      "expo-audio",
+      "expo-image",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to send images and videos in chat.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to take photos and record videos in chat.",
+          "microphonePermission": "Allow $(PRODUCT_NAME) to use the microphone to record video with sound."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

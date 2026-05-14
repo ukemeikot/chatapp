@@ -1,20 +1,22 @@
-import { useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from '@/firebase';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { useAuthStore } from '@/stores/authStore';
+import { colors } from '@/theme';
 
 export default function Index() {
-  const [user, setUser] = useState<User | null>(auth.currentUser);
-  const [ready, setReady] = useState(false);
+  const ready = useAuthStore((s) => s.ready);
+  const user = useAuthStore((s) => s.user);
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      setReady(true);
-    });
-    return unsub;
-  }, []);
-
-  if (!ready) return null;
+  if (!ready) {
+    return (
+      <View style={styles.loader}>
+        <ActivityIndicator color={colors.text} />
+      </View>
+    );
+  }
   return user ? <Redirect href="/chats" /> : <Redirect href="/login" />;
 }
+
+const styles = StyleSheet.create({
+  loader: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
+});

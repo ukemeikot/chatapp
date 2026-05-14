@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // chats/{conversationId}/...  — only participants of that conversation may read/write.
+    match /chats/{conversationId}/{allPaths=**} {
+      allow read, write: if signedIn()
+        && request.auth.uid in firestore.get(
+             /databases/(default)/documents/conversations/$(conversationId)
+           ).data.participants;
+    }
+
+    // User profile photos (future): users may upload their own.
+    match /users/{uid}/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
